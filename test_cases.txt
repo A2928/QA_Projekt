@@ -1,0 +1,144 @@
+1. LOGOWANIE
+
+TC-001: Logowanie poprawnymi danymi
+ID: TC-001
+Moduł: Logowanie
+Opis: Użytkownik loguje się poprawnym adresem e-mail i hasłem.
+Warunki wstępne: Użytkownik jest zarejestrowany; strona logowania jest dostępna.
+Kroki:
+  1) Wejdź na stronę logowania.
+  2) Wpisz poprawny e-mail.
+  3) Wpisz poprawne hasło.
+  4) Kliknij "Zaloguj się".
+Oczekiwany rezultat: Użytkownik zostaje zalogowany i przekierowany na stronę główną / panel użytkownika; wyświetla się komunikat o pomyślnym logowaniu.
+Priorytet: Wysoki
+
+TC-002: Logowanie niepoprawnym hasłem
+ID: TC-002
+Moduł: Logowanie
+Opis: Próba logowania z poprawnym e-mailem i błędnym hasłem.
+Warunki wstępne: Strona logowania jest dostępna.
+Kroki:
+  1) Wejdź na stronę logowania.
+  2) Wpisz poprawny e-mail.
+  3) Wpisz niepoprawne hasło.
+  4) Kliknij "Zaloguj się".
+Oczekiwany rezultat: Logowanie nie następuje; wyświetla się komunikat błędu (np. "Nieprawidłowy e-mail lub hasło"); użytkownik pozostaje na stronie logowania.
+Priorytet: Wysoki
+
+TC-003: Logowanie z pustymi polami
+ID: TC-003
+Moduł: Logowanie
+Opis: Próba logowania bez wypełnienia e-maila i hasła.
+Warunki wstępne: Strona logowania jest dostępna.
+Kroki:
+  1) Wejdź na stronę logowania.
+  2) Zostaw pole e-mail puste.
+  3) Zostaw pole hasła puste.
+  4) Kliknij "Zaloguj się".
+Oczekiwany rezultat: Formularz nie jest wysyłany; wyświetlają się walidacje przy polach e-mail i hasło.
+Priorytet: Średni
+
+------------------------------------------------------------
+
+2. REJESTRACJA
+
+TC-004: Rejestracja nowego użytkownika
+ID: TC-004
+Moduł: Rejestracja
+Opis: Nowy użytkownik rejestruje konto z poprawnymi danymi.
+Warunki wstępne: Strona rejestracji jest dostępna; e-mail nie jest jeszcze w systemie.
+Kroki:
+  1) Wejdź na stronę rejestracji.
+  2) Wpisz imię, e-mail, hasło (zgodne z wymaganiami), potwierdź hasło.
+  3) Zaakceptuj regulamin (jeśli wymagane).
+  4) Kliknij "Zarejestruj się".
+Oczekiwany rezultat: Konto zostaje utworzone; użytkownik jest zalogowany lub otrzymuje komunikat o konieczności aktywacji e-mail; przekierowanie na stronę główną lub logowanie.
+Priorytet: Wysoki
+
+TC-005: Rejestracja z już istniejącym e-mailem
+ID: TC-005
+Moduł: Rejestracja
+Opis: Próba rejestracji z adresem e-mail już przypisanym do konta.
+Warunki wstępne: W systemie istnieje konto z danym e-mailem.
+Kroki:
+  1) Wejdź na stronę rejestracji.
+  2) Wpisz e-mail istniejącego użytkownika oraz pozostałe dane.
+  3) Kliknij "Zarejestruj się".
+Oczekiwany rezultat: Rejestracja nie następuje; wyświetla się komunikat typu "Ten adres e-mail jest już używany"; użytkownik może zmienić e-mail.
+Priorytet: Wysoki
+
+TC-006: Rejestracja - hasła się nie zgadzają
+ID: TC-006
+Moduł: Rejestracja
+Opis: W polu "Potwierdź hasło" wpisano inną wartość niż w "Hasło".
+Warunki wstępne: Strona rejestracji jest dostępna.
+Kroki:
+  1) Wejdź na stronę rejestracji.
+  2) Wpisz hasło (np. "Haslo123!").
+  3) W polu "Potwierdź hasło" wpisz inną wartość (np. "Haslo456!").
+  4) Wypełnij pozostałe wymagane pola i kliknij "Zarejestruj się".
+Oczekiwany rezultat: Formularz nie tworzy konta; wyświetla się błąd walidacji "Hasła muszą być identyczne" (lub równoważny).
+Priorytet: Średni
+
+------------------------------------------------------------
+
+3. WYSZUKIWANIE
+
+TC-007: Wyszukiwanie produktu po nazwie
+ID: TC-007
+Moduł: Wyszukiwanie
+Opis: Użytkownik wpisuje w wyszukiwarkę nazwę bukietu / produktu i otrzymuje trafne wyniki.
+Warunki wstępne: Strona sklepu jest dostępna; w ofercie są produkty zawierające wpisaną frazę.
+Kroki:
+  1) Wejdź na stronę główną lub listę produktów.
+  2) Wpisz w pole wyszukiwania np. "róże" lub "tulipany".
+  3) Kliknij przycisk wyszukiwania lub zatwierdź Enter.
+Oczekiwany rezultat: Wyświetlana jest lista produktów pasujących do frazy; brak produktów niezwiązanych z zapytaniem (lub stosowne "Brak wyników").
+Priorytet: Wysoki
+
+TC-008: Wyszukiwanie - brak wyników
+ID: TC-008
+Moduł: Wyszukiwanie
+Opis: Wpisana fraza nie odpowiada żadnemu produktowi.
+Warunki wstępne: Strona sklepu jest dostępna.
+Kroki:
+  1) W pole wyszukiwania wpisz nieistniejącą frazę (np. "xyznonexistent123").
+  2) Zatwierdź wyszukiwanie.
+Oczekiwany rezultat: Wyświetla się komunikat "Nie znaleziono produktów" (lub podobny) oraz ewentualnie sugestie (np. sprawdź pisownię, inne kategorie).
+Priorytet: Średni
+
+------------------------------------------------------------
+
+4. ZAKUP
+
+TC-009: Zakup produktu z poprawnymi danymi
+ID: TC-009
+Moduł: Zakup
+Opis: Użytkownik kupuje pojedynczy produkt z poprawnie uzupełnionymi danymi dostawy i płatności.
+Warunki wstępne: Użytkownik jest zalogowany; produkt jest dostępny w magazynie; koszyk jest pusty.
+Kroki:
+  1) Wejdź na stronę produktu.
+  2) Kliknij "Dodaj do koszyka".
+  3) Przejdź do koszyka i kliknij "Przejdź do kasy".
+  4) Uzupełnij poprawne dane dostawy (imię, nazwisko, adres, telefon).
+  5) Wybierz poprawną metodę płatności (np. karta, BLIK).
+  6) Potwierdź regulamin, jeżeli jest wymagany.
+  7) Kliknij "Zamów i zapłać".
+Oczekiwany rezultat: Zamówienie zostaje utworzone; status płatności jest "opłacone"; użytkownik widzi stronę potwierdzenia z numerem zamówienia oraz otrzymuje e-mail z potwierdzeniem.
+Priorytet: Wysoki
+
+TC-010: Zakup produktu - nieudana płatność
+ID: TC-010
+Moduł: Zakup
+Opis: Płatność za zamówienie nie dochodzi do skutku (np. odrzucona karta).
+Warunki wstępne: Użytkownik jest zalogowany; produkt jest dostępny w magazynie; integracja z bramką płatniczą działa.
+Kroki:
+  1) Dodaj produkt do koszyka.
+  2) Przejdź do kasy.
+  3) Uzupełnij poprawne dane dostawy.
+  4) Wybierz metodę płatności kartą.
+  5) Podaj dane karty, które spowodują odrzucenie transakcji (np. testowa karta odrzucona).
+  6) Potwierdź płatność.
+Oczekiwany rezultat: Płatność zostaje odrzucona; zamówienie nie ma statusu "opłacone"; użytkownik otrzymuje czytelny komunikat o nieudanej płatności oraz możliwość ponowienia płatności lub wyboru innej metody.
+Priorytet: Wysoki
